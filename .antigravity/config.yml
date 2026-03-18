@@ -1,0 +1,51 @@
+# Antigravity project configuration
+project:
+  name: "SOP Flow Keeper - DWM Platform"
+  description: >
+    Daily Work Management platform built with React + TypeScript frontend
+    and Python FastAPI backend (4-service microservices architecture).
+    PostgreSQL database. Lean/TQM principles.
+
+# Context files loaded automatically with every prompt
+context:
+  always_include:
+    - .antigravity/context/PROJECT_OVERVIEW.md
+    - .antigravity/context/ARCHITECTURE.md
+    - .antigravity/context/CODING_STANDARDS.md
+
+  include_by_path:
+    # When working in frontend/ — include frontend context
+    "frontend/**":
+      - .antigravity/context/DATA_CONTRACTS.md
+      - frontend/src/types/api.types.ts
+
+    # When working in backend/ — include backend context
+    "backend/**":
+      - .antigravity/context/DATA_CONTRACTS.md
+      - backend/shared/dwm_shared/schemas/enums.py
+
+    # When working on a specific service
+    "backend/services/core/**":
+      - backend/services/core/modules/*/schemas.py
+
+# Code generation rules
+generation:
+  # Antigravity must always follow these rules
+  rules:
+    - "Never generate TODO comments or stub functions"
+    - "Always include tenant_id in all database queries"
+    - "Always emit audit events on state-changing operations"
+    - "Always use ApiResponse wrapper for all endpoint responses"
+    - "Always validate version_no for optimistic concurrency on updates"
+    - "Never write raw SQL — use SQLAlchemy ORM only"
+    - "Always add Zod validation on frontend form schemas"
+    - "Always use PermissionGate on write actions in UI"
+
+# File patterns to always read before generating
+pre_generation_reads:
+  - pattern: "backend/shared/dwm_shared/schemas/enums.py"
+    reason: "Ensure correct enum values are used"
+  - pattern: "backend/shared/dwm_shared/schemas/common.py"
+    reason: "Use correct ApiResponse structure"
+  - pattern: "backend/shared/dwm_shared/models/*.py"
+    reason: "Understand existing DB schema before adding tables"

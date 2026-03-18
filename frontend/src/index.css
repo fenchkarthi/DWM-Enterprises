@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --radius: 0.5rem;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #F8FAFC;
+    color: #1e293b;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+  }
+}
+
+/* JetBrains Mono for codes & IDs */
+.font-mono,
+code,
+.ant-typography code {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace !important;
+}
+
+/* Override Ant Design defaults for enterprise look */
+.ant-layout-sider {
+  background: #0F172A !important;
+}
+
+.ant-menu-dark {
+  background: #0F172A !important;
+}
+
+.ant-menu-dark .ant-menu-item-group-title {
+  color: #475569 !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  padding: 16px 12px 4px !important;
+}
+
+.ant-menu-dark .ant-menu-item {
+  color: #94A3B8 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  border-radius: 6px !important;
+  margin: 2px 8px !important;
+}
+
+.ant-menu-dark .ant-menu-item:hover {
+  background: #1E293B !important;
+  color: #F1F5F9 !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected {
+  background: #1E3A5F !important;
+  color: #F1F5F9 !important;
+  border-left: 2px solid #3B82F6 !important;
+}
+
+/* Table density */
+.ant-table-thead>tr>th {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: #64748B !important;
+  background: #F8FAFC !important;
+  padding: 10px 12px !important;
+}
+
+.ant-table-tbody>tr>td {
+  font-size: 13px !important;
+  padding: 10px 12px !important;
+  color: #334155 !important;
+}
+
+.ant-table-tbody>tr:hover>td {
+  background: #F8FAFC !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
